@@ -1,0 +1,81 @@
+ALGORITMOS DE ORDENACAO
+
+- colocar elementos em uma sequencia organizada
+- facilita buscas, comparacoes e geracao de relatorios
+
+3 algoritmos classicos:
+
+BUBBLE SORT --> compara pares vizinhos e vai empurrando o maior/menor pro final
+
+EXEMPLO -------------------------------------------------------------------------
+void bubble_int_asc(int *v, int n, Metricas *m) {
+    zera_metricas(m);
+    for (int pass = 0; pass < n - 1; pass++) { // CONTROLA AS PASSADAS
+        int mudou = 0; --> marca se houve alguma troca nessa passada
+        for (int i = 0; i < n - 1 - pass; i++) { // COMPARA v[i] e v[i+1]. Se v[i] > v[i+1], troca.
+            m->comparacoes++;
+            if (v[i] > v[i + 1]) { 
+                swap_int(&v[i], &v[i + 1], m); 
+                mudou = 1;
+            }
+        }
+        if (!mudou) break; --> se nao houve troca, vetor ordenado e termina algoritmo antes 
+    }
+}
+
+- ordena vetor de int v em ordem crescente 
+- variavel mudou permite parar cedo se nao houve trocas (ja ordenado)
+- metricas: incrementamos comparacoes a cada comparacao, trocas quando trocamos
+- decresente: mesma logica, mas v[i] < v[i+1] 
+
+
+INSERTION SORT --> insere cada elemento na posicao correta dentro da parte ja ordenada
+
+EXEMPLO ------------------------------------------------------------------------------
+void insertion_int_asc(int *v, int n, Metricas *m) {
+    zera_metricas(m);
+    for (int i = 1; i < n; i++) {
+        int chave = v[i];
+        int j = i - 1;
+        // Encontra a posição correta para 'chave' na parte já ordenada
+        while (j >= 0) {
+            m->comparacoes++;
+            if (v[j] > chave) {
+                v[j + 1] = v[j]; // desloca para a direita
+                if (m) m->trocas++; // contamos como movimento/troca
+                j--;
+            } else {
+                break;
+            }
+        }
+        v[j + 1] = chave;
+    }
+}
+
+- decrescente: descola enquanto v[j] < chave.
+
+
+SELECTION SORT --> seleciona o menor/maior a cada passo e coloca na posicao correta
+
+EXEMPLO ---------------------------------------------------------------------------
+void insertion_int_asc(int *v, int n, Metricas *m) { // PROCURA O INDICE DO MENOR ENTRE i+1 E O FINAL
+    zera_metricas(m);
+    for (int i = 1; i < n; i++) {
+        int chave = v[i];
+        int j = i - 1;
+        // Encontra a posição correta para 'chave' na parte já ordenada
+        while (j >= 0) {
+            m->comparacoes++;
+            if (v[j] > chave) {
+                v[j + 1] = v[j]; // desloca para a direita
+                if (m) m->trocas++; // contamos como movimento/troca
+                j--;
+            } else {
+                break;
+            }
+        }
+        v[j + 1] = chave;
+    }
+}
+
+- decrescente: procura o indice do MAIOR
